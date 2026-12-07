@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# Secrets: never commit your real .env
+.env
+
+# The Kaggle data is ~1.6 GB; keep it out of Git (the small sample stays)
+data/*
+!data/sample_loans.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
