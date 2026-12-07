@@ -1,4 +1,4 @@
-"""The two API endpoints."""
+"""The API endpoints: a health check plus the two payment endpoints."""
 from decimal import Decimal
 
 from flask import Blueprint, jsonify, request
@@ -10,6 +10,12 @@ bp = Blueprint("payments", __name__)
 
 # Loans in these states are finished, so new payments are rejected.
 CLOSED_STATUSES = {"Fully Paid", "Charged Off"}
+
+
+@bp.get("/health")
+def health():
+    """Liveness check: answers whenever the app is running. It does not touch the database."""
+    return jsonify(status="ok"), 200
 
 
 @bp.post("/payments")

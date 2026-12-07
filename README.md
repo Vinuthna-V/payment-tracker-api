@@ -8,6 +8,7 @@ Loans and borrowers come from the [Lending Club dataset on Kaggle](https://www.k
 
 | Method | Path | What it does |
 | --- | --- | --- |
+| `GET` | `/health` | Health check: returns `{"status": "ok"}` while the app is running (does not touch the database) |
 | `POST` | `/payments` | Record a payment on a loan. Body: `{"loan_id": 68407277, "amount": 250.00, "payment_date": "2026-01-15"}` (`payment_date` optional, defaults to today) |
 | `GET` | `/users/<user_id>/payments` | A user's payment history across all their loans, newest first, with a total |
 
@@ -60,6 +61,7 @@ pytest -v
 
 - `tests/test_validation.py`: input validation rules (no database)
 - `tests/test_loader.py`: CSV cleaning and payment rebuilding (no database)
+- `tests/test_health.py`: the `/health` endpoint (no database)
 - `tests/test_api.py`: both endpoints against a real PostgreSQL test database (skipped if `TEST_DATABASE_URL` is unset)
 
 GitHub Actions (`.github/workflows/tests.yml`) runs the whole suite on every pull request with a PostgreSQL 16 service container.
